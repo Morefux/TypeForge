@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1.1",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.1.1/TypeForge-1.1.1.apk",
-  "sha256": "6013572ed3dba241777ff6b2dcaa8a6544a629e1acc8dae0e59bb4f5578df659",
-  "notes": "v1.1.1：按各厂商官方结构重写主题导出（华为 HwTheme、荣耀 HnTheme HNT / 旧版 HWT、小米 MIUI/HyperOS MTZ、OPPO/一加/realme themeInfo.xml+fonts 模块、vivo/iQOO OriginOS ITZ）；主题包名按品牌与格式区分且仅用英文；自动识别按系统版本切换：MagicOS 8+ 用 HNT，MagicUI 2–5 / MagicOS 6–7 及更早均用 HWT，其余旧版荣耀 EMUI 可选华为 HWT；小米 HyperOS 用新版 MTZ、MIUI 用旧版 MTZ。",
+  "versionCode": 4,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.2.0/TypeForge-1.2.0.apk",
+  "sha256": "eb20d3fb94e3ae21cb8d4b140fe5d9af2b78f34287da751b7884d62b0ef264b7",
+  "notes": "v1.2.0：编辑页预览固定在顶部，只滚动下方设置区域；中文连笔改为按字库笔顺连接相邻笔画；新增“潦草程度”（0 楷书 · 50 行楷 · 100 草书）、“笔画连接处分开程度”、“笔画精细度”三个滑块；原有主题导出与按系统版本自动切换逻辑保留。",
   "mandatory": false
 }
