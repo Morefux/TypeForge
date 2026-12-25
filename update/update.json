@@ -1,0 +1,8 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.0.0/TypeForge-1.0.0.apk",
+  "sha256": "d21965f896b95db982c340107a9c3941593102cb704c7f5cdc3bdc0ebb20a8bd",
+  "notes": "首个正式版：可调字体项目、真实 TTF/OTF 导出、主题包、预览图与多装饰、每分钟自动保存、启动检查更新及国内镜像故障转移。",
+  "mandatory": false
+}
