@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.0.0/TypeForge-1.0.0.apk",
-  "sha256": "d21965f896b95db982c340107a9c3941593102cb704c7f5cdc3bdc0ebb20a8bd",
-  "notes": "首个正式版：可调字体项目、真实 TTF/OTF 导出、主题包、预览图与多装饰、每分钟自动保存、启动检查更新及国内镜像故障转移。",
+  "versionCode": 3,
+  "versionName": "1.1.1",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.1.1/TypeForge-1.1.1.apk",
+  "sha256": "6013572ed3dba241777ff6b2dcaa8a6544a629e1acc8dae0e59bb4f5578df659",
+  "notes": "v1.1.1：按各厂商官方结构重写主题导出（华为 HwTheme、荣耀 HnTheme HNT / 旧版 HWT、小米 MIUI/HyperOS MTZ、OPPO/一加/realme themeInfo.xml+fonts 模块、vivo/iQOO OriginOS ITZ）；主题包名按品牌与格式区分且仅用英文；自动识别按系统版本切换：MagicOS 8+ 用 HNT，MagicUI 2–5 / MagicOS 6–7 及更早均用 HWT，其余旧版荣耀 EMUI 可选华为 HWT；小米 HyperOS 用新版 MTZ、MIUI 用旧版 MTZ。",
   "mandatory": false
 }
