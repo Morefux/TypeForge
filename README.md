@@ -1,8 +1,8 @@
 # TypeForge · 字体工坊
 
-原生 Android 字体生成器，最低支持 Android 7.0（API 24）。当前版本 **1.0.0（versionCode 1）**。
+原生 Android 字体生成器，最低支持 Android 7.0（API 24）。当前版本 **1.1.1（versionCode 3）**。
 
-发布页：`https://github.com/Morefux/TypeForge/releases/tag/v1.0.0`
+发布页：`https://github.com/Morefux/TypeForge/releases/tag/v1.1.1`
 
 ## 已实现
 
@@ -12,7 +12,21 @@
 - 随机效果默认全部为 0，由用户主动开启；同一种子重复导出保持一致。
 - 导出真实 TTF；也支持 `.otf` 文件（OpenType SFNT 容器、TrueType 轮廓，并非 CFF 轮廓）。
 - 默认预览图与自定义预览图：文字、文字大小、任意十六进制文字/背景颜色、相册背景；最多导入 12 张装饰并调整缩放、位置、-180°～180° 旋转和透明度。装饰导入前提示优先使用透明底 PNG；支持每个字随机使用装饰，位置可选左上、正上方或右上。
-- 主题导出：华为/荣耀 HWT、小米 MTZ、OPPO/一加 THEME、vivo/iQOO ITZ、通用 TTF；完成后可打开主题应用。
+- 主题导出（v1.1.0 起按各厂商主题规范重写，包名按品牌与格式区分，文件名仅使用 ASCII 字符）：
+
+  | 目标 | 包名后缀示例 | 建议目录 | 关键结构 |
+  | --- | --- | --- | --- |
+  | 华为 EMUI / HarmonyOS | `_Huawei_HWT.hwt` | `Huawei/Themes` | `HwTheme`（title / title-cn / author / designer / screen / version / font / font-cn / transition / type=font），`fonts/DroidSansChinese.ttf`、`fonts/pic_font_default.jpg`、`preview/preview_fonts_0_50.png`、`icons` 占位 |
+  | 荣耀 MagicOS 8+ | `_Honor_HNT.hnt` | `Honor/Themes` | `HnTheme`（title / designer / version / briefInfo / extra），同一套字体与预览文件 |
+  | 荣耀 MagicUI 2–5 / MagicOS 6–7 及更早旧版 | `_Honor_Legacy_HWT.hwt` | `Honor/Themes` | 旧版 `HwTheme` 结构；更早的荣耀 EMUI 机型（无 MagicUI 版本）请手动选华为 HWT，目录 `Huawei/Themes` |
+  | 小米 / Redmi MIUI 12–14 | `_Xiaomi_MIUI12_MTZ.mtz` | `MIUI/theme` | `theme`（uiVersion 12、miuiAdapterVersion 3.2、双语 titles/authors/designers/descriptions），`fonts/Arial.ttf`、`fonts/Roboto-Regular.ttf`、`fonts/DroidSansFallback.ttf`、`preview/preview_fonts_0.jpg`、`preview/preview_fonts_small_0.jpg` |
+  | 小米 / Redmi HyperOS | `_Xiaomi_HyperOS_MTZ.mtz` | `MIUI/theme` | 同上，uiVersion 15，新版读取 `fonts/Roboto-Regular.ttf` |
+  | OPPO / 一加 / realme | `_OPPO_ColorOS_THEME.theme` 等 | `Themes` | `themeInfo.xml` 根节点 `OplusSmartPhoneThemeInfo`（UUID/PackageName、EditorVersion、VersionName/Code、packageInfo、resolutionInfo），内嵌 `fonts` zip（`fonts/Roboto.ttf`、`fonts/Roboto-Regular.ttf`、`fonts/DroidSansFallback.ttf`），`picture/res/drawable-xxhdpi/` 预览 |
+  | vivo / iQOO | `_vivo_OriginOS_ITZ.itz` 等 | `Themes` | 9 位一致的 `id/id3/uid`、`edition=2`、`version=3.0`、zh_CN/en_US 双语标题、`fonts/<中文显示名>.ttf`、`preview/preview_fonts_0.jpg`、`preview/preview_fonts_small_0.png`、`thumb/preview_fonts_small_1.jpg` |
+  | 通用 TTF | `_Generic_TTF.ttf` | `Download/TypeForge` | 标准 TTF |
+
+- **按系统版本自动切换新旧格式**：导出时“自动识别”会读取系统属性——荣耀读取 `ro.build.version.magic`，MagicOS 8+ 用 HNT；MagicUI 2–5、MagicOS 6/7 以及所有低于 8 的旧版本一律用 HWT（读不到时以 Android 14 / API 34 为界）；小米读取 `ro.mi.os.version.name`，存在即 HyperOS 新版 MTZ，否则读取 `ro.miui.ui.version.name` 使用 MIUI MTZ（都读不到时以 Android 14 为界）。导出提示会显示检测到的系统版本与选用格式，也可手动选择其他品牌或旧格式为另一台手机导出。
+- 主题导出完成后提供“完成”和“打开主题”；ColorOS 11+ 与 OriginOS 需从文件管理或主题应用内打开对应文件导入，这是厂商策略，不是包结构问题。
 - 每次启动检查更新，可配置 HTTPS 清单和国内镜像前缀；主线路失败时自动切换镜像，下载后替换旧安装包，并进行 SHA-256、包名和版本校验，最后由用户通过系统安装器确认。
 
 ## 重要边界
@@ -41,9 +55,9 @@ APK：`app/build/outputs/apk/debug/app-debug.apk`。
 
 ```json
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.1.0/TypeForge-1.1.0.apk",
+  "versionCode": 3,
+  "versionName": "1.1.1",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.1.1/TypeForge-1.1.1.apk",
   "sha256": "APK 的 64 位 SHA-256",
   "notes": "更新说明",
   "mandatory": false
