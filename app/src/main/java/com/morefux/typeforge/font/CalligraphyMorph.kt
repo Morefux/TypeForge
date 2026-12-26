@@ -301,10 +301,10 @@ object CalligraphyMorph {
         var best = 0
         for (i in 1 until points.size) {
             if (points[i].y < points[best].y ||
-                (points[i].y == points[best].y && points[i].x < points[best].y)
+                (points[i].y == points[best].y && points[i].x < points[best].x)
             ) best = i
         }
-        return List(points.size) { points[(it + best) % n] }
+        return List(points.size) { points[(it + best) % points.size] }
     }
 
     private fun resample(points: List<GlyphPoint>, n: Int): List<GlyphPoint> {
