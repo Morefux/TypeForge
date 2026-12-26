@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_save" android:title="保存" android:showAsAction="always" />
+    <item android:id="@+id/action_import_font" android:title="导入字体修改" />
+    <item android:id="@+id/action_restore_font" android:title="恢复内置基础字体" />
+    <item android:id="@+id/action_export_config" android:title="导出项目配置" />
+    <item android:id="@+id/action_export_ttf" android:title="导出 TTF 字体" />
+    <item android:id="@+id/action_export_otf" android:title="导出 OTF（TrueType 轮廓）" />
+    <item android:id="@+id/action_export_theme" android:title="导出到主题目录" />
+    <item android:id="@+id/action_export_preview" android:title="导出预览图 PNG" />
+    <item android:id="@+id/action_edit_preview" android:title="编辑预览图" />
+    <item android:id="@+id/action_reset" android:title="恢复空白参数" />
+</menu>
