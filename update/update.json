@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "1.3.0",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.3.0/TypeForge-1.3.0.apk",
-  "sha256": "0a1d828278ba38ba339ee08d1d222e9097ebafe1387d89ff96171d4486720b3c",
-  "notes": "v1.3.0：潦草程度改为真实书法字形源切换，内置行楷与草书字体；新增导入 TTF/OTF 修改、书法压感、起笔/收笔角度、笔锋与牵丝开关、可开关的文字渐变；主题导出可自动写入各品牌官方推荐目录，并保留手动选择文件夹。",
+  "versionCode": 6,
+  "versionName": "1.4.0",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.4.0/TypeForge-1.4.0.apk",
+  "sha256": "8403b32c711d1b160491137c5735086f8a98cfaf234842027964e124edfba4f7",
+  "notes": "v1.4.0：潦草程度改为楷书、行楷、草书三套真实书法字形的连续平滑变形，不再按区间硬切换；连笔程度和笔画精细度改为实际作用于书法牵丝、重采样密度和转角；滑块预览移至后台准备，减少拖动卡顿。",
   "mandatory": false
 }
