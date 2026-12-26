@@ -122,10 +122,23 @@ class GlyphTransformer(
         val angle = Math.toRadians(rotation)
         val cosine = cos(angle); val sine = sin(angle)
         val baseline = config.baselineShift / 1000.0 * em + baselineNoise
-        val transformed = shaped.mapNotNull { contour ->
-            val safePoints = contour.points.filter { it.x.isFinite() && it.y.isFinite() }
-            safePoints.takeIf { it.isNotEmpty() }?.let { Contour(it) }
-        }
+        val transformed = shaped.map { contour ->
+            Contour(contour.points.mapNotNull { point ->
+                if (!point.x.isFinite() || !point.y.isFinite()) return@mapNotNull null
+                val dx = (point.x - cx) * xScale
+                val dy = (point.y - cy) * yScale
+                // Slant is applied in the glyph's local coordinate system before rotation.
+                val shearedX = dx + dy * shear
+                val shearedY = dy
+                val rotatedX = cosine * shearedX - sine * shearedY
+                val rotatedY = sine * shearedX + cosine * shearedY
+                GlyphPoint(
+                    cx + rotatedX,
+                    cy + rotatedY + baseline,
+                    point.onCurve,
+                )
+            })
+        }.filter { it.points.isNotEmpty() }
         val safeAdvance = advance(raw.advance, sizeFactor).let {
             if (it.isFinite()) it else em.toDouble()
         }
