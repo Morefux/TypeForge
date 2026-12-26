@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4.0",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.4.0/TypeForge-1.4.0.apk",
-  "sha256": "8403b32c711d1b160491137c5735086f8a98cfaf234842027964e124edfba4f7",
-  "notes": "v1.4.0：潦草程度改为楷书、行楷、草书三套真实书法字形的连续平滑变形，不再按区间硬切换；连笔程度和笔画精细度改为实际作用于书法牵丝、重采样密度和转角；滑块预览移至后台准备，减少拖动卡顿。",
+  "versionCode": 7,
+  "versionName": "1.4.1",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.4.1/TypeForge-1.4.1.apk",
+  "sha256": "10418325870cdc6575867266a3f09245dbb2bdd41f0182531ea00516ed94068de",
+  "notes": "v1.4.1：修复字体抖动、随机旋转、随机倾斜、基线抖动和大小抖动参数不生效的问题，并补充单项随机参数回归测试。",
   "mandatory": false
 }
