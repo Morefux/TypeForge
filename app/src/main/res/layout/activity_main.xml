@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/cream" android:fitsSystemWindows="true">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/cream" app:title="字体工坊" app:subtitle="TYPEFORGE" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="让每个字，都像亲手写的" android:textSize="27sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:text="轮廓级字体生成 · 实时预览 · 本地保存" android:textSize="14sp" android:textColor="@color/muted" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/newProject"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="新建空白项目" />
+            <Space android:layout_width="10dp" android:layout_height="1dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/importProject" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="导入配置" />
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/updateCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeColor="@color/line" app:strokeWidth="1dp" app:cardBackgroundColor="#EAF0EB">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                android:gravity="center_vertical" android:padding="14dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="启动自动检查更新" android:textStyle="bold" android:textColor="@color/sage" />
+                <TextView android:id="@+id/updateStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="等待检查" android:textSize="12sp" android:textColor="@color/sage" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="我的项目" android:textSize="19sp" android:textStyle="bold" android:textColor="@color/ink" />
+            <TextView android:id="@+id/projectCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/muted" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/projectList"
+                android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="20dp" />
+            <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center" android:padding="30dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aa  字" android:textSize="48sp" android:textColor="@color/sage" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:text="还没有字体项目\n新建一个，或导入 .tfcfg 配置" android:gravity="center" android:textColor="@color/muted" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

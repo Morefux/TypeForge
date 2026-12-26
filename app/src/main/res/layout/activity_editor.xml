@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream" android:fitsSystemWindows="true">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="编辑字体" app:navigationIcon="@android:drawable/ic_menu_revert" />
+    <!-- Fixed preview: stays on top; only the settings area below scrolls. -->
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:layout_marginTop="8dp"
+        app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <com.morefux.typeforge.font.FontPreviewView android:id="@+id/fontPreview" android:layout_width="match_parent" android:layout_height="240dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp"
+                android:text="实时轮廓预览（固定显示）· 中文连笔按笔顺连接 · 与导出一致" android:gravity="center" android:textSize="12sp" android:textColor="@color/muted" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingBottom="24dp">
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/projectName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="字体与项目名称" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/previewText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="预览文字，可换行" android:inputType="textMultiLine" android:minLines="2" android:maxLines="5" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/editPreview" style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="编辑预览图" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/randomSeed" style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="换一组随机" />
+            </LinearLayout>
+            <TextView android:id="@+id/autosaveStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="每 60 秒自动保存" android:gravity="center" android:textSize="12sp" android:textColor="@color/muted" />
+            <LinearLayout android:id="@+id/parameters" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/exportTheme" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="导出到主题目录" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/exportTtf" style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="导出 TTF" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/exportOtf" style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="导出 OTF" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
