@@ -1,8 +1,8 @@
 # TypeForge · 字体工坊
 
-原生 Android 字体生成器，最低支持 Android 7.0（API 24）。当前版本 **1.4.0（versionCode 6）**。
+原生 Android 字体生成器，最低支持 Android 7.0（API 24）。当前版本 **1.4.1（versionCode 7）**。
 
-发布页：`https://github.com/Morefux/TypeForge/releases/tag/v1.4.0`
+发布页：`https://github.com/Morefux/TypeForge/releases/tag/v1.4.1`
 
 ## 已实现
 
@@ -58,9 +58,9 @@ APK：`app/build/outputs/apk/debug/app-debug.apk`。
 
 ```json
 {
-  "versionCode": 6,
-  "versionName": "1.4.0",
-  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.4.0/TypeForge-1.4.0.apk",
+  "versionCode": 7,
+  "versionName": "1.4.1",
+  "apkUrl": "https://github.com/Morefux/TypeForge/releases/download/v1.4.1/TypeForge-1.4.1.apk",
   "sha256": "APK 的 64 位 SHA-256",
   "notes": "更新说明",
   "mandatory": false
