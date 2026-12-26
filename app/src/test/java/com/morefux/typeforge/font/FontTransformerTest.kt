@@ -63,6 +63,25 @@ class FontTransformerTest {
     }
 
     @Test
+    fun individualRandomControlsAreEffective() {
+        val font = source()
+        val glyphIds = listOf('字', 'A', '永', '体').map { font.glyphForCodePoint(it.code) }
+        val cases = listOf(
+            FontSettings(randomRotation = 100f, rotationLimit = 15f, seed = 2468),
+            FontSettings(randomSlant = 20f, seed = 2468),
+            FontSettings(baselineJitter = 100f, seed = 2468),
+            FontSettings(sizeJitter = 100f, seed = 2468),
+            FontSettings(strokeJitter = 100f, jitterSmoothness = 0f, seed = 2468),
+        )
+        cases.forEach { settings ->
+            val changed = glyphIds.any { gid ->
+                font.outline(gid) != GlyphTransformer(font, settings).transform(gid)
+            }
+            assertTrue("random control should change at least one glyph: $settings", changed)
+        }
+    }
+
+    @Test
     fun chineseCursiveConnectsStrokesInOrderAndIsDeterministic() {
         val font = source()
         val calligraphy = calligraphy()
