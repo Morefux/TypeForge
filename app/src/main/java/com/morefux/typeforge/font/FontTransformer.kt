@@ -272,7 +272,7 @@ object FontTransformer {
             hmtx.write16(advance); hmtx.write16(left)
             advanceSum += advance; maxAdvance = maxOf(maxAdvance, advance)
             minLeft = minOf(minLeft, left)
-            minRight = minRight(advance - encoded.bounds.maxX.roundToInt())
+            minRight = minOf(minRight, advance - encoded.bounds.maxX.roundToInt())
             if (encoded.bounds != GlyphBounds.EMPTY) {
                 globalMinX = minOf(globalMinX, encoded.bounds.minX.toFontInt())
                 globalMinY = minOf(globalMinY, encoded.bounds.minY.toFontInt())
@@ -387,7 +387,7 @@ object FontTransformer {
 
     private fun legalName(input: String): String {
         var name = input.trim().ifBlank { "TypeForge Custom" }.take(48)
-        listOf("LXGW", "霞鹜", "霞鶩", "落霞孤鹜", "落霞鶩").forEach { reserved ->
+        listOf("LXGW", "霞鹜", "霞鶩", "落霞孤鹜", "落霞孤鶩").forEach { reserved ->
             name = name.replace(reserved, "Custom", ignoreCase = true)
         }
         return name.ifBlank { "TypeForge Custom" }
@@ -428,7 +428,8 @@ object FontTransformer {
         for (i in 0 until count) {
             val p = 6 + i * 12
             if (p + 12 > table.size) break
-            val platform = u16(table, p); val encoding = u16(table, 6); val id = u16(table, p + 6)
+            val platform = u16(table, p); val encoding = u16(table, p + 2)
+            val id = u16(table, p + 6); val length = u16(table, p + 8); val offset = u16(table, p + 10)
             if (id != wantedId || storage + offset + length > table.size) continue
             val value = if (platform == 3 || platform == 0) String(table, storage + offset, length, Charsets.UTF_16BE)
             else String(table, storage + offset, length, Charsets.ISO_8859_1)
