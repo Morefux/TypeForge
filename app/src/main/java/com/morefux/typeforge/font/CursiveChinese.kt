@@ -262,7 +262,7 @@ object CursiveChinese {
                             dy /= dl
                         }
                         val endScale = 0.22
-                        val profile = endScale + (1.0 - endScale) sin(PI * t).pow(0.75)
+                        val profile = endScale + (1.0 - endScale) * sin(PI * t).pow(0.75)
                         val w = connectorWidth * profile
                         leftX[s] = px - dy * w
                         leftY[s] = py + dx * w
